@@ -1,0 +1,32 @@
+# --- Data & model weights (live on Google Drive, never in git) ---
+data-engineering/datasets/*
+!data-engineering/datasets/.gitkeep
+*.pt
+*.onnx
+*.engine
+
+# --- Local databases ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Secrets ---
+.env
+*.key
+credentials*.json
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Node / Flutter ---
+node_modules/
+build/
+.dart_tool/
+
+# --- OS / editors ---
+.DS_Store
+.idea/
+.vscode/
