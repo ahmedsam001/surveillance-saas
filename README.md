@@ -29,7 +29,8 @@ Fares Cloud: License Server (HW fingerprint) · Report Receiver (monthly AES-256
 | `services/master-agent/` | Decision logic | Rules, correlation, severity, alert/suppress decisions |
 | `services/alert-engine/` | Notifications | Dashboard alerts, FCM push, cooldowns, acks |
 | `services/feedback-collector/` | Human feedback | TP/FP verdicts + corrections into the DB |
-| `data-engineering/` | **Datasets & training** (Ahmed) | Dataset pipeline, DB schema (`db/`), model versioning, weekly fine-tune |
+| `database/` | Shared local DB | SQLite/SQLCipher schema + seed + migrations (authored by Data Engineering, used by all) |
+| `data-engineering/` | **Datasets & training** (Ahmed) | Dataset pipeline, model versioning, weekly fine-tune |
 | `web-dashboard/` | React dashboard | Live events, alerts, management, labeling UI |
 | `mobile-app/` | Flutter app | Alerts and feedback on the go |
 | `cloud-fares/` | Minimal cloud | License server + encrypted report receiver |
@@ -42,6 +43,10 @@ Fares Cloud: License Server (HW fingerprint) · Report Receiver (monthly AES-256
 
 Four v1 datasets built, merged and audited (47,593 images / 191,968 boxes):
 Fire & Smoke, Flood/Water, PPE-Kitchen, PPE-Construction — see
-`data-engineering/README.md` and `data-engineering/db/seed.sql`.
-The local DB schema lives in `data-engineering/db/schema.sql` and is the
-shared contract for every service that touches the database.
+`data-engineering/README.md` and `database/seed.sql`.
+The local DB schema lives in `database/schema.sql` and is the shared
+contract for every service that touches the database.
+
+Every component ships with a runnable skeleton (service `src/` + tests +
+Dockerfile, a Vite/React app for the dashboard, a Flutter app for mobile),
+so each member can start adding real code on day one.

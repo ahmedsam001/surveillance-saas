@@ -8,7 +8,7 @@
    Google Drive (`CV_Models_Datasets`), weights are shared as release files
    or Drive links. `.gitignore` blocks them; don't force-add.
 3. **Contracts are shared** — anything another service consumes (event JSON,
-   DB schema) lives in `shared/contracts/` or `data-engineering/db/` and
+   DB schema) lives in `shared/contracts/` or ``database/`` and
    changes there need a heads-up to the whole team.
 
 ## Workflow
@@ -25,6 +25,6 @@
 ## Adding a new model/dataset (Data Engineering)
 
 Datasets are versioned (`v1`, `v2`, …) and registered in
-`data-engineering/db/seed.sql` (or a migration) with their audited counts
+``database/`seed.sql` (or a migration) with their audited counts
 and QA report path. No dataset counts as done without a QA report in
 `data-engineering/reports/qa/`.
